@@ -5,9 +5,8 @@ COPY pom.xml .
 COPY src ./src
 RUN mvn clean package -DskipTests
 
-# Giai đoạn 2: Chạy file .war trên Tomcat 11
-FROM tomcat:11.0-jdk24-temurin
-# Xóa ứng dụng mặc định của Tomcat để web chạy thẳng ở đường dẫn gốc "/"
+# Giai đoạn 2: Chạy file .war trên Tomcat 11 + JDK 25
+FROM tomcat:11.0-jdk25-temurin
 RUN rm -rf /usr/local/tomcat/webapps/*
 COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
 
